@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Jogo de Futebol</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #f3f3f3;
+    }
+    .tela {
+      display: none;
+      padding: 30px;
+    }
+    .ativa {
+      display: block;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      background-color: #2b7a78;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #205e5b;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+    }
+    h2 {
+      color: #17252a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <div id="login" class="tela ativa">
+    <h2>Login</h2>
+    <input type="text" id="usuario" placeholder="Usuário"><br>
+    <input type="password" id="senha" placeholder="Senha"><br>
+    <button onclick="verificarLogin()">Entrar</button>
+    <p id="mensagem" style="color: red;"></p>
+  </div>
+
+  <!-- TELA DO JOGO -->
+  <div id="jogo" class="tela">
+    <h2>Jogo de Futebol</h2>
+    <p><b>Time A</b> vs <b>Time B</b></p>
+    <h3 id="placar">0 x 0</h3>
+    <button onclick="aumentarPlacar('A')">Gol Time A</button>
+    <button onclick="aumentarPlacar('B')">Gol Time B</button><br>
+    <button onclick="irParaResultados()">Ver Resultados</button>
+  </div>
+
+  <!-- TELA DE RESULTADOS -->
+  <div id="resultados" class="tela">
+    <h2>Resultados dos Jogos</h2>
+    <p id="resultadoFinal"></p>
+    <button onclick="window.print()">🖨️ Imprimir Resultados</button><br>
+    <button onclick="voltarInicio()">Voltar ao Login</button>
+  </div>
+
+  <script>
+    const usuarioCorreto = "admin";
+    const senhaCorreta = "1234";
+    let placarA = 0;
+    let placarB = 0;
+
+    function trocarTela(id) {
+      document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+      document.getElementById(id).classList.add('ativa');
+    }
+
+    function verificarLogin() {
+      const usuario = document.getElementById('usuario').value;
+      const senha = document.getElementById('senha').value;
+      const msg = document.getElementById('mensagem');
+
+      if (usuario === usuarioCorreto && senha === senhaCorreta) {
+        msg.textContent = "";
+        trocarTela('jogo');
+      } else {
+        msg.textContent = "Usuário ou senha incorretos!";
+      }
+    }
+
+    function aumentarPlacar(time) {
+      if (time === 'A') placarA++;
+      else placarB++;
+      document.getElementById('placar').textContent = `${placarA} x ${placarB}`;
+    }
+
+    function irParaResultados() {
+      document.getElementById('resultadoFinal').textContent =
+        `Resultado final: Time A ${placarA} x ${placarB} Time B`;
+      trocarTela('resultados');
+    }
+
+    function voltarInicio() {
+      placarA = 0;
+      placarB = 0;
+      document.getElementById('placar').textContent = "0 x 0";
+      trocarTela('login');
+    }
+  </script>
+
+</body>
+</html>
